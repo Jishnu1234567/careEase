@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}Sign in | CareEase{% endblock %}
+
+{% block content %}
+<section class="container py-5 auth-page">
+    <header class="auth-heading text-center mb-4">
+        <p class="eyebrow justify-content-center">Secure CareEase access</p>
+        <h1>Welcome to your care workspace.</h1>
+        <p class="text-secondary">Sign in to continue, or create a patient account to get started.</p>
+    </header>
+    <div class="row g-4 justify-content-center">
+        <div class="col-lg-5">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body p-4 p-lg-5">
+                    <h2 class="h3 mb-2">Welcome back</h2>
+                    <p class="text-secondary mb-4">Sign in to manage your CareEase services.</p>
+                    <form id="login-form">
+                        <label class="form-label" for="login-email">Email</label>
+                        <input class="form-control mb-3" id="login-email" type="email" autocomplete="username" required>
+                        <label class="form-label" for="login-password">Password</label>
+                        <input class="form-control mb-4" id="login-password" type="password" autocomplete="current-password" required>
+                        <button class="btn btn-primary w-100" type="submit">Sign in</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-5">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body p-4 p-lg-5">
+                    <h2 class="h3 mb-2">Create a patient account</h2>
+                    <p class="text-secondary mb-4">Registration is for patients. Staff accounts are created by an administrator.</p>
+                    <form id="register-form">
+                        <label class="form-label" for="register-name">Full name</label>
+                        <input class="form-control mb-3" id="register-name" type="text" minlength="3" maxlength="150" autocomplete="name" required>
+                        <label class="form-label" for="register-email">Email</label>
+                        <input class="form-control mb-3" id="register-email" type="email" autocomplete="email" required>
+                        <label class="form-label" for="register-phone">Phone</label>
+                        <input class="form-control mb-3" id="register-phone" type="tel" minlength="10" maxlength="15" autocomplete="tel" required>
+                        <label class="form-label" for="register-password">Password</label>
+                        <input class="form-control mb-4" id="register-password" type="password" minlength="8" maxlength="128" autocomplete="new-password" required>
+                        <button class="btn btn-outline-primary w-100" type="submit">Create account</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="auth-message" class="alert d-none mt-4" role="status" aria-live="polite"></div>
+</section>
+{% endblock %}

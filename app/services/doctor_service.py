@@ -89,7 +89,7 @@ def create_doctor(db: Session, doctor_data: dict):
 # GET ALL ACTIVE DOCTORS
 # ==========================================
 
-def get_all_doctors(db: Session):
+def get_all_doctors(db: Session, active_only: bool = True):
     """
     Retrieve all active doctors with user and department details.
     """
@@ -100,9 +100,11 @@ def get_all_doctors(db: Session):
             joinedload(Doctor.user),
             joinedload(Doctor.department)
         )
-        .where(Doctor.is_active.is_(True))
         .order_by(Doctor.id)
     )
+
+    if active_only:
+        statement = statement.where(Doctor.is_active.is_(True))
 
     return db.execute(statement).scalars().all()
 

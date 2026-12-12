@@ -25,7 +25,8 @@ database_url = URL.create(
 # Create SQLAlchemy engine
 engine = create_engine(
     database_url,
-    echo=True
+    # SQL echo can expose patient data and identifiers in development logs.
+    echo=os.getenv("SQLALCHEMY_ECHO", "false").strip().lower() == "true",
 )
 
 

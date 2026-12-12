@@ -9,6 +9,7 @@ from app.database.connection import get_db
 from app.schemas.auth_schema import (
     PatientRegisterRequest,
     LoginRequest,
+    PasswordChangeRequest,
     UserResponse,
     TokenResponse
 )
@@ -16,7 +17,8 @@ from app.schemas.auth_schema import (
 from app.services.auth_service import (
     register_patient,
     login_user,
-    get_user_by_email
+    get_user_by_email,
+    change_user_password,
 )
 
 from app.core.security import decode_access_token
@@ -40,6 +42,9 @@ router = APIRouter(
 
 oauth2_scheme = OAuth2PasswordBearer(
     tokenUrl="/api/v1/auth/login"
+)
+optional_oauth2_scheme = OAuth2PasswordBearer(
+    tokenUrl="/api/v1/auth/login", auto_error=False,
 )
 
 
@@ -157,6 +162,23 @@ def get_current_user(
     return user
 
 
+def get_optional_current_user(
+    token: str | None = Depends(optional_oauth2_scheme),
+    db: Session = Depends(get_db),
+):
+    if not token:
+        return None
+    payload = decode_access_token(token)
+    if not payload or payload.get("sub") is None:
+        return None
+    try:
+        user_id = int(payload["sub"])
+    except (TypeError, ValueError):
+        return None
+    user = db.get(User, user_id)
+    return user if user is not None and user.is_active else None
+
+
 # ==========================================
 # CURRENT USER PROFILE
 # ==========================================
@@ -170,3 +192,17 @@ def get_me(
 ):
 
     return current_user
+
+
+@router.post("/change-password", status_code=status.HTTP_204_NO_CONTENT)
+def change_password(
+    request: PasswordChangeRequest,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    try:
+        change_user_password(
+            db, current_user, request.current_password, request.new_password,
+        )
+    except ValueError as error:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(error)) from error

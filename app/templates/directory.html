@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Departments and Doctors | CareEase{% endblock %}
+
+{% block content %}
+<section class="container py-5 directory-page">
+    <header class="page-heading mb-4">
+        <p class="eyebrow">Hospital directory</p>
+        <h1>Find a department or doctor.</h1>
+        <p class="text-secondary mb-0">Browse active hospital services and doctor profiles to plan your next visit.</p>
+    </header>
+    <div id="directory-message" class="alert d-none" role="status"></div>
+    <div class="row g-4">
+        <div class="col-lg-4">
+            <section class="card border-0 shadow-sm h-100">
+                <div class="card-body p-4">
+                    <h2 class="h4">Departments</h2>
+                    <div id="department-list" class="vstack gap-2"></div>
+                </div>
+            </section>
+        </div>
+        <div class="col-lg-8">
+            <section class="card border-0 shadow-sm h-100">
+                <div class="card-body p-4">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
+                        <h2 class="h4 mb-0">Doctors</h2>
+                        <label class="visually-hidden" for="doctor-search">Search doctors</label>
+                        <input class="form-control directory-search" id="doctor-search" type="search" placeholder="Name or specialty">
+                    </div>
+                    <div id="doctor-list" class="vstack gap-3"></div>
+                </div>
+            </section>
+        </div>
+    </div>
+</section>
+{% endblock %}

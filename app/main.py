@@ -12,6 +12,14 @@ from app.api.v1.endpoints import auth
 from app.api.v1.endpoints import department
 
 from app.api.v1.endpoints import doctor
+from app.api.v1.endpoints import doctor_schedule
+from app.api.v1.endpoints import appointment
+from app.api.v1.endpoints import queue
+from app.api.v1.endpoints import dashboard
+from app.api.v1.endpoints import patient
+from app.api.v1.endpoints import users
+from app.api.v1.endpoints import reports
+from app.api.v1.endpoints import assistant
 
 app = FastAPI(
     title="CareEase",
@@ -49,6 +57,33 @@ def home(request: Request):
         request=request,
         name="home.html",
         context={}
+    )
+
+
+@app.get("/login")
+def login_page(request: Request):
+    return templates.TemplateResponse(
+        request=request,
+        name="login.html",
+        context={},
+    )
+
+
+@app.get("/dashboard")
+def dashboard_page(request: Request):
+    return templates.TemplateResponse(
+        request=request,
+        name="dashboard.html",
+        context={},
+    )
+
+
+@app.get("/directory")
+def directory_page(request: Request):
+    return templates.TemplateResponse(
+        request=request,
+        name="directory.html",
+        context={},
     )
 
 
@@ -95,3 +130,12 @@ app.include_router(
     doctor.router,
     prefix="/api/v1"
 )
+app.include_router(doctor_schedule.router, prefix="/api/v1")
+app.include_router(appointment.router, prefix="/api/v1")
+app.include_router(appointment.availability_router, prefix="/api/v1")
+app.include_router(queue.router, prefix="/api/v1")
+app.include_router(dashboard.router, prefix="/api/v1")
+app.include_router(patient.router, prefix="/api/v1")
+app.include_router(users.router, prefix="/api/v1")
+app.include_router(reports.router, prefix="/api/v1")
+app.include_router(assistant.router, prefix="/api/v1")

@@ -34,6 +34,7 @@ from app.models.patient import Patient
 from app.models.doctor_schedule import DoctorSchedule
 from app.models.appointment import Appointment
 from app.models.queue_token import QueueToken
+from app.models.knowledge_chunk import KnowledgeChunk
 
 
 # --------------------------------------------------

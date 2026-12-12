@@ -139,3 +139,21 @@ def login_user(
         "email": user.email,
         "role": user.role
     }
+
+
+def change_user_password(
+    db: Session,
+    user: User,
+    current_password: str,
+    new_password: str,
+):
+    if not verify_password(current_password, user.password_hash):
+        raise ValueError("Current password is incorrect.")
+    if verify_password(new_password, user.password_hash):
+        raise ValueError("Choose a password different from the current password.")
+    try:
+        user.password_hash = hash_password(new_password)
+        db.commit()
+    except Exception:
+        db.rollback()
+        raise

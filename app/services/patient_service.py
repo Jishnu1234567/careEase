@@ -1,4 +1,4 @@
-from sqlalchemy import select
+from sqlalchemy import or_, select
 from sqlalchemy.orm import Session, joinedload
 
 from app.models.patient import Patient
@@ -87,6 +87,28 @@ def get_patient_by_user_id(db: Session, user_id: int):
     return db.execute(statement).scalars().first()
 
 
+def search_patients(db: Session, search_term=None, limit=50, offset=0):
+    """Search patient records for authorized operational staff."""
+    statement = (
+        select(Patient)
+        .join(Patient.user)
+        .options(joinedload(Patient.user))
+        .order_by(Patient.id)
+        .limit(limit)
+        .offset(offset)
+    )
+    if search_term and search_term.strip():
+        pattern = f"%{search_term.strip()}%"
+        statement = statement.where(
+            or_(
+                User.full_name.ilike(pattern),
+                User.email.ilike(pattern),
+                User.phone.ilike(pattern),
+            )
+        )
+    return db.execute(statement).scalars().all()
+
+
 def update_patient_profile(
     db: Session,
     patient_id: int,
@@ -127,6 +149,22 @@ def update_patient_profile(
 
         return patient
 
+    except Exception:
+        db.rollback()
+        raise
+
+
+def update_patient_fields(db: Session, patient_id: int, update_data: dict):
+    """Update only explicitly supplied fields, including clearing nullable fields."""
+    patient = db.get(Patient, patient_id)
+    if patient is None:
+        raise ValueError("Patient not found.")
+    try:
+        for field, value in update_data.items():
+            setattr(patient, field, value)
+        db.commit()
+        db.refresh(patient)
+        return patient
     except Exception:
         db.rollback()
         raise

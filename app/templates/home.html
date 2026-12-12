@@ -1,164 +1,59 @@
 {% extends "base.html" %}
 
-
-{% block title %}
-
-CareEase | Hospital Management System
-
-{% endblock %}
-
+{% block title %}CareEase | Hospital care, made easier{% endblock %}
 
 {% block content %}
-
-
-<!-- Hero Section -->
-
 <section class="hero-section">
-
-    <div class="container">
-
-        <div class="row align-items-center">
-
-            <div class="col-lg-7">
-
-                <span class="badge bg-primary mb-3">
-                    Smart Healthcare Platform
-                </span>
-
-                <h1 class="hero-title">
-
-                    Healthcare Made
-                    <span>Simple & Accessible</span>
-
-                </h1>
-
-                <p class="hero-description">
-
-                    Manage your hospital appointments, explore doctors
-                    and access hospital services through one unified
-                    digital platform.
-
-                </p>
-
-                <div class="mt-4">
-
-                    <a href="#" class="btn btn-primary btn-lg me-2">
-                        Book Appointment
-                    </a>
-
-                    <a href="#" class="btn btn-outline-dark btn-lg">
-                        Explore Services
-                    </a>
-
-                </div>
-
+    <div class="container hero-grid">
+        <div class="hero-copy">
+            <p class="eyebrow"><span class="eyebrow-dot"></span> A simpler way to navigate care</p>
+            <h1 class="hero-title">Your care journey,<br><span>all in one place.</span></h1>
+            <p class="hero-description">Find hospital departments and doctors, book a visit, and keep track of your appointments and queue from one clear, secure workspace.</p>
+            <div class="hero-actions">
+                <a href="/login" class="btn btn-primary btn-lg">Book an appointment <span aria-hidden="true">→</span></a>
+                <a href="/directory" class="btn btn-link btn-lg">Explore the directory <span aria-hidden="true">↗</span></a>
             </div>
-
-
-            <div class="col-lg-5 mt-5 mt-lg-0">
-
-                <div class="hero-card">
-
-                    <h4>Welcome to CareEase</h4>
-
-                    <p>
-                        Your healthcare journey starts here.
-                    </p>
-
-                    <div class="service-box">
-                        <h6>Doctor Consultation</h6>
-                        <small>Find and connect with doctors.</small>
-                    </div>
-
-                    <div class="service-box">
-                        <h6>Online Appointments</h6>
-                        <small>Book your consultation easily.</small>
-                    </div>
-
-                    <div class="service-box">
-                        <h6>AI Patient Assistant</h6>
-                        <small>Get answers to hospital-related questions.</small>
-                    </div>
-
-                </div>
-
-            </div>
-
+            <div class="hero-note"><span class="note-check" aria-hidden="true">✓</span><span>Patient access, doctor schedules, and hospital services in one place</span></div>
         </div>
 
+        <div class="hero-visual" aria-label="CareEase appointment overview illustration" role="img">
+            <div class="visual-orbit orbit-one"></div><div class="visual-orbit orbit-two"></div>
+            <div class="visual-cross" aria-hidden="true"><span></span><i></i></div>
+            <div class="visual-label label-top"><span class="label-icon">+</span><span><strong>Care, connected</strong><small>One simple workspace</small></span></div>
+            <div class="appointment-preview">
+                <div class="preview-heading"><div><small>YOUR NEXT STEP</small><h2>Find your doctor</h2></div><span class="preview-menu">•••</span></div>
+                <div class="preview-doctor"><div class="doctor-avatar" aria-hidden="true">+</div><div><strong>Browse specialists</strong><small>Explore hospital departments</small></div><span class="preview-arrow">→</span></div>
+                <div class="preview-rule"></div>
+                <div class="preview-bottom"><span class="preview-status"><i></i> Care made clearer</span><span class="preview-date">CareEase</span></div>
+            </div>
+            <div class="visual-label label-bottom"><span class="label-pulse" aria-hidden="true">⌁</span><span><strong>Stay informed</strong><small>Appointments and queue status</small></span></div>
+            <div class="visual-caption">A little more clarity at every step.</div>
+        </div>
     </div>
-
 </section>
 
+<section class="trust-strip" aria-label="CareEase services">
+    <div class="container trust-inner">
+        <span class="trust-heading">CARE THAT CONNECTS</span>
+        <span><i>01</i> Discover services</span><span><i>02</i> Plan a visit</span><span><i>03</i> Follow your care</span>
+    </div>
+</section>
 
-<!-- Services Section -->
-
-<section class="services-section">
-
+<section class="services-section" id="services">
     <div class="container">
-
-        <div class="text-center mb-5">
-
-            <h2>Our Services</h2>
-
-            <p>
-                Everything you need for a convenient healthcare experience.
-            </p>
-
+        <div class="section-heading">
+            <div><p class="eyebrow">A clearer experience</p><h2>Helpful tools for every step.</h2></div>
+            <p>CareEase brings common hospital tasks into a single, easy-to-use place.</p>
         </div>
-
-
         <div class="row g-4">
-
-            <div class="col-md-4">
-
-                <div class="service-card">
-
-                    <h4>Find Doctors</h4>
-
-                    <p>
-                        Explore hospital doctors and their specializations.
-                    </p>
-
-                </div>
-
-            </div>
-
-
-            <div class="col-md-4">
-
-                <div class="service-card">
-
-                    <h4>Appointments</h4>
-
-                    <p>
-                        Book, reschedule and manage your appointments.
-                    </p>
-
-                </div>
-
-            </div>
-
-
-            <div class="col-md-4">
-
-                <div class="service-card">
-
-                    <h4>AI Assistance</h4>
-
-                    <p>
-                        Ask questions and get hospital-related information.
-                    </p>
-
-                </div>
-
-            </div>
-
+            <div class="col-md-4"><a class="service-card" href="/directory"><span class="service-number">01</span><span class="service-icon icon-directory" aria-hidden="true">⌕</span><h3>Find the right care</h3><p>Browse hospital departments and discover active doctor profiles.</p><span class="service-link">Explore directory <b>→</b></span></a></div>
+            <div class="col-md-4"><a class="service-card" href="/login"><span class="service-number">02</span><span class="service-icon icon-calendar" aria-hidden="true">▦</span><h3>Manage appointments</h3><p>Choose an available time and keep your upcoming visits organized.</p><span class="service-link">Get started <b>→</b></span></a></div>
+            <div class="col-md-4"><a class="service-card" href="/login"><span class="service-number">03</span><span class="service-icon icon-assistant" aria-hidden="true">✳</span><h3>Get helpful guidance</h3><p>Ask the CareEase assistant about hospital services and how to use them.</p><span class="service-link">Visit your dashboard <b>→</b></span></a></div>
         </div>
-
     </div>
-
 </section>
 
-
+<section class="closing-banner">
+    <div class="container closing-inner"><div><p class="eyebrow">Your next step starts here</p><h2>Make your hospital visit easier to plan.</h2></div><a href="/login" class="btn btn-light btn-lg">Continue to CareEase <span aria-hidden="true">→</span></a></div>
+</section>
 {% endblock %}

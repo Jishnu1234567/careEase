@@ -2,6 +2,8 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 
 from app.database.connection import get_db
+from app.api.v1.endpoints.auth import get_current_user, get_optional_current_user
+from app.models.user import User
 
 from app.schemas.doctor_schema import (
     DoctorCreate,
@@ -27,6 +29,12 @@ router = APIRouter(
 )
 
 
+def require_admin(current_user: User = Depends(get_current_user)):
+    if current_user.role not in {"admin", "administrator"}:
+        raise HTTPException(status_code=403, detail="Administrator access is required.")
+    return current_user
+
+
 # ==========================================
 # CREATE DOCTOR
 # ==========================================
@@ -38,7 +46,8 @@ router = APIRouter(
 )
 def register_doctor(
     doctor_data: DoctorCreate,
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
+    _: User = Depends(require_admin),
 ):
     try:
         return create_doctor(
@@ -62,9 +71,16 @@ def register_doctor(
     response_model=list[DoctorResponse]
 )
 def list_doctors(
-    db: Session = Depends(get_db)
+    active_only: bool = True,
+    db: Session = Depends(get_db),
+    current_user: User | None = Depends(get_optional_current_user),
 ):
-    return get_all_doctors(db)
+    # Public discovery always returns active doctors. Only administrators may
+    # request inactive profiles so they can reactivate them in the dashboard.
+    if not active_only:
+        if current_user is None or current_user.role not in {"admin", "administrator"}:
+            raise HTTPException(status_code=403, detail="Administrator access is required.")
+    return get_all_doctors(db, active_only=active_only)
 
 
 # ==========================================
@@ -143,7 +159,8 @@ def get_doctor_details(
 def update_doctor_details(
     doctor_id: int,
     doctor_data: DoctorUpdate,
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
+    _: User = Depends(require_admin),
 ):
     try:
         return update_doctor(
@@ -178,7 +195,8 @@ def update_doctor_details(
 def change_doctor_status(
     doctor_id: int,
     status_data: DoctorStatusUpdate,
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
+    _: User = Depends(require_admin),
 ):
     try:
         return update_doctor_status(

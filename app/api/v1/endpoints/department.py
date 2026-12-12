@@ -2,6 +2,8 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 
 from app.database.connection import get_db
+from app.api.v1.endpoints.auth import get_current_user
+from app.models.user import User
 
 from app.schemas.department_schema import (
     DepartmentCreate,
@@ -29,6 +31,12 @@ router = APIRouter(
 )
 
 
+def require_admin(current_user: User = Depends(get_current_user)):
+    if current_user.role not in {"admin", "administrator"}:
+        raise HTTPException(status_code=403, detail="Administrator access is required.")
+    return current_user
+
+
 # ==========================================
 # CREATE DEPARTMENT
 # ==========================================
@@ -40,7 +48,8 @@ router = APIRouter(
 )
 def create_new_department(
     request: DepartmentCreate,
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
+    _: User = Depends(require_admin),
 ):
 
     try:
@@ -119,7 +128,8 @@ def retrieve_department(
 def edit_department(
     department_id: int,
     request: DepartmentUpdate,
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
+    _: User = Depends(require_admin),
 ):
 
     try:
@@ -163,7 +173,8 @@ def edit_department(
 def change_department_status(
     department_id: int,
     request: DepartmentStatusUpdate,
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
+    _: User = Depends(require_admin),
 ):
 
     try:
